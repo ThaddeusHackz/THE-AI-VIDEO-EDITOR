@@ -1,0 +1,38 @@
+{
+  "fps": 60,
+  "frames_target": 1200,
+  "size": "1920x1080",
+  "shards": 2,
+  "encoder": "libx264 crf16 preset slow yuv420p +faststart bt709",
+  "render_s": 412.26,
+  "encode_s": 43.78,
+  "stamp_render_s": 19.38,
+  "frames_present": 1200,
+  "stamp_encode_s": 42.83,
+  "speed_shown_s": 456.05,
+  "stamp_overhead_s": 62.2,
+  "master": {
+    "duration_s": 20.0,
+    "fps": 60.0,
+    "frames": 1200,
+    "bytes": 4169926,
+    "mbytes": 4.17,
+    "path": "out/ANTICODEX-20s.mp4",
+    "sha256": "ba1759407a59571c0ed086bca710c5e4547a0939f367e59c738bb1f8419c6483"
+  },
+  "plate_values": {
+    "accuracy": {
+      "value": "6/6",
+      "label": "ON-SCREEN CLAIMS, EACH TRACED TO A README LINE"
+    },
+    "speed": {
+      "value": "7M 36S",
+      "label": "1200 FRAMES RENDERED + ENCODED ON 2 CORES"
+    },
+    "creativity": {
+      "value": "100%",
+      "label": "CODE-DRAWN \u00b7 NO STOCK, NO FOOTAGE, NO AI IMAGES"
+    }
+  },
+  "built_at_utc": "2026-11-28T16:22:20Z"
+}
