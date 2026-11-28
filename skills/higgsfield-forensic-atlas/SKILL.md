@@ -6,6 +6,8 @@ description: "Complete forensic atlas of Higgsfield (higgsfield.ai) — every mo
 # Higgsfield — Forensic Atlas (`higgsfield-forensic-atlas`)
 
 > **Scan date:** 2026-10-16 · **Platform:** higgsfield.ai · **MCP:** `https://mcp.higgsfield.ai/mcp` (OAuth, no API key) · **Positioning:** an AI-native creative suite that sits *on top of* third-party models, not a single model company.
+> **November 2026 delta:** this atlas is the October snapshot. For **Editing Room** (2026-11-21, six video-to-video tools on a 10-minute upload), **AI Employees 2.0**, **3D Jutsu**, **Short Drama / Property / Ads studios**, **AI Motion Designer**, the Audio and Lipsync studio, verified per-tool credit costs and the billing footnotes that invert the "unlimited" pitch, read [`skills/ai-video-capability-atlas/references/higgsfield-stack.md`](../ai-video-capability-atlas/references/higgsfield-stack.md). Nothing in this file has been changed by that addendum.
+
 > **The one-sentence thesis of the platform:** Higgsfield is the only mainstream suite whose centre of gravity is **post-production** — motion transfer, edit rebuild, relight, upscale, decompose, 3D scene assembly — rather than text-to-video. That is why it belongs in this repo next to the NLE and the compositor.
 
 ---

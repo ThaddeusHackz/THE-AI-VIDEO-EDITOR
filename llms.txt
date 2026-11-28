@@ -39,6 +39,8 @@
 - [HeyGen GitHub](skills/heygen-github-forensic-atlas/SKILL.md)
 - [Remotion GitHub](skills/remotion-github-forensic-atlas/SKILL.md)
 - [Capability delta 2026-10-17](pro-editor-kit/evidence/capability-delta-2026-10-17.md)
+- [AI video capability atlas — the seven jobs + the full Higgsfield stack](skills/ai-video-capability-atlas/SKILL.md)
+- [November 2026 model addendum](docs/forensics/2026-11-28-november-addendum.md)
 
 ## Evidence
 - [Reference-video breakdowns](pro-editor-kit/evidence/reference-video-breakdowns.md)

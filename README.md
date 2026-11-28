@@ -1,7 +1,7 @@
 # AI-VIDEO-EDITOR — UltraHigh 3D Motion Graphics, VFX/CGI, NLE & Programmatic Video Monorepo
 
 [![Engines](https://img.shields.io/badge/engines-Remotion%20%C2%B7%20HyperFrames%20%C2%B7%20REA-5eead4?style=flat-square)](#3-dual-engine-rendering-workflows)
-[![Skills](https://img.shields.io/badge/agent%20skills-61-a78bfa?style=flat-square)](skills)
+[![Skills](https://img.shields.io/badge/agent%20skills-62-a78bfa?style=flat-square)](skills)
 [![Registry](https://img.shields.io/badge/registry-210%20blocks%20%2B%20237%20components-fbbf24?style=flat-square)](registry)
 [![Render gallery](https://img.shields.io/badge/render%20gallery-13%20films-f472b6?style=flat-square)](docs/VIDEO-GALLERY.md)
 [![Forensics](https://img.shields.io/badge/forensics-4%20atlases%20%2B%20method-38bdf8?style=flat-square)](docs/forensics/README.md)
@@ -66,7 +66,7 @@ AI-VIDEO-EDITOR/
 │   ├── VIDEO-GALLERY.md              # Render gallery: 13 shipped films with specs + watch links
 │   ├── video-gallery.html            # Same gallery as a playable page (Drive preview embeds)
 │   └── forensics/                    # 2026 tool & model atlases (Argon · Higgsfield · HeyGen · Remotion)
-└── skills/                           # 61 Agent Skills (symlinked into .agents/skills/ & .claude/skills/)
+└── skills/                           # 62 Agent Skills (symlinked into .agents/skills/ & .claude/skills/)
 ```
 
 ---
@@ -96,13 +96,13 @@ compositions: `Singularity-Master` (1920×1080) and `Singularity-Vertical` (1080
 # 1. Load environment variables (caches in ~/.cache, single-worker producer for sandboxes)
 source ./hf-env.sh
 
-# 2. Run one-command health check (Node 22+, FFmpeg 7.1+, HyperFrames CLI, Remotion, 61 Skills, 447 Registry items)
+# 2. Run one-command health check (Node 22+, FFmpeg 7.1+, HyperFrames CLI, Remotion, 62 Skills, 447 Registry items)
 ./bin/ai-video doctor
 
 # 3. Verify TypeScript compilation, HyperFrames lint (0 errors/0 warnings), and Vector Ledger seam stamps
 ./bin/ai-video verify
 
-# 4. Browse all 61 Agent Skills, 10 Higgsfield DoP camera presets, and 14 Remotion compositions
+# 4. Browse all 62 Agent Skills, 10 Higgsfield DoP camera presets, and 14 Remotion compositions
 ./bin/ai-video skills
 ./bin/ai-video presets
 ./bin/ai-video compositions
@@ -153,7 +153,7 @@ See [`skills/rea-video-reverse-engineer/SKILL.md`](skills/rea-video-reverse-engi
 
 ---
 
-## 4. Complete 61-Skill Catalog (`skills/`, `.agents/skills/`, `.claude/skills/`)
+## 4. Complete 62-Skill Catalog (`skills/`, `.agents/skills/`, `.claude/skills/`)
 
 ### Tier 1 — UltraHigh Master Skills (Claude Opus 5.5 / GPT-6.1 Sol / Higgsfield DoP)
 | Skill | Purpose |
@@ -184,7 +184,7 @@ See [`skills/rea-video-reverse-engineer/SKILL.md`](skills/rea-video-reverse-engi
 ### Tier 5 — REA Reverse-Engineering Skills (2 Skills)
 `rea-changelog-update`, `rea-tool-design`.
 
-### Tier 6 — 2026 Forensic Atlases & Model Doctrine (6 Skills)
+### Tier 6 — 2026 Forensic Atlases & Model Doctrine (7 Skills)
 | Skill | Purpose |
 |---|---|
 | `gemini-4-argon-forensic-atlas` | Complete Gemini 4 Argon scan: capability matrix, 1M-token long decode, agentic video understanding, Blender MCP multi-agent loops, the **4-shot critic protocol**, Real2Sim + G1/G2/G3 shoot-annotation hierarchy, every documented limit |
@@ -193,6 +193,7 @@ See [`skills/rea-video-reverse-engineer/SKILL.md`](skills/rea-video-reverse-engi
 | `remotion-github-forensic-atlas` | Whole `remotion-dev` org (120+ repos): core **4.0.536**, the 12-skill bundle, **5 agent plugins**, every template (prompt→motion-graphics, tiktok, audiogram, three, skia, overlay), recorder / `html-in-canvas`, Rust FFmpeg, Lambda/Cloudflare/Vercel render stacks |
 | `opus-5-5-sol-6-1-director` | Director doctrine for **Claude Opus 5.5** + **GPT-6.1 Sol**: verified specs, effort ladders, 1M-context budgeting, subagent shape for a multi-act reel, cost math per deliverable, verification gates — and the rule that **neither model takes video input** (route footage to Argon) |
 | `forensic-scan-protocol` | The reusable method: 27 probes, evidence tiers A–E, hidden-surface hunting, claim-testing loop, publishing anatomy, ethics line |
+| `ai-video-capability-atlas` | The seven jobs a video team buys, scanned: scene generation, motion graphics, talking avatars, voice cloning, music and SFX, long-to-short clipping, conversion tracking — with the **full Higgsfield stack** (Genjutsu, Editing Room, Cinema Studio 4.0, Supercomputer, Canvas, Ads/Property/Drama/Mangaka studios, Audio & Lipsync), verified limits, per-second prices and the billing footnotes that invert the marketing |
 
 ### Tier 7 — JS Animation, Higgsfield Mixes & Benchmarks (8 Skills)
 `higgsfield-effects-mix`, `character-ik-lip-sync`, `cinema-studio-4-presets`, `changelog-video`, `gpt-js-animations`, `opus-js-animations`, `reverse-engineer-anything`, `youtube-opus-gpt-benchmarks`.
