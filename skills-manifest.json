@@ -1,7 +1,11 @@
 {
   "source": "ThaddeusHackz/AI-VIDEO-EDITOR (heygen-com/hyperframes + remotion-dev/remotion + morluto/rea + opus-js-animations + gpt-js-animations + higgsfield-ultrahigh)",
-  "totalSkills": 61,
+  "totalSkills": 62,
   "skills": {
+    "ai-video-capability-atlas": {
+      "hash": "d269a544468f709e",
+      "files": 10
+    },
     "captions-overlay": {
       "hash": "bfae96c6bf80e83e",
       "files": 1
@@ -67,7 +71,7 @@
       "files": 1
     },
     "higgsfield-forensic-atlas": {
-      "hash": "403ce647d0d17c10",
+      "hash": "15fec325dce49382",
       "files": 6
     },
     "hyperframes": {
@@ -107,7 +111,7 @@
       "files": 1
     },
     "master-editor-protocol": {
-      "hash": "517c40af46acf299",
+      "hash": "69802ffe5a3dcdeb",
       "files": 1
     },
     "media-use": {

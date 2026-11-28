@@ -10,7 +10,7 @@ This repository (`/home/user/THE-AI-VIDEO-EDITOR`) is an all-in-one programmatic
    ./bin/ai-video doctor
    ```
 2. **Select the Right Skill First**:
-   All 61 skills live in `skills/<name>/SKILL.md` (and are symlinked in `.agents/skills/` and `.claude/skills/`).
+   All 62 skills live in `skills/<name>/SKILL.md` (and are symlinked in `.agents/skills/` and `.claude/skills/`).
    - **Master Director & `/ultrahigh` Mode**: Read `skills/opus-gpt-director/SKILL.md`
    - **3D Motion Graphics & VFX/CGI**: Read `skills/cinematic-3d-vfx-cgi/SKILL.md` and `skills/higgsfield-effects-mix/SKILL.md`
    - **Camera Choreography (Dolly Zoom, Orbit, Bullet-Time, Whip-Pan)**: Read `skills/higgsfield-camera-dop/SKILL.md`

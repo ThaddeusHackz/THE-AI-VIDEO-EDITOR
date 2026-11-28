@@ -7,6 +7,8 @@ description: Read FIRST for any edit, motion-graphics, VFX or CGI job. One deter
 
 Additive layer on top of the existing skills (`opus-5-5-sol-6-1-director`, `motion-doctrine`, `nle-video-editor-pro`, `gemini-4-argon-forensic-atlas`, `higgsfield-forensic-atlas`). It does not replace them; it sequences them.
 
+**Which job are you actually doing?** Before routing a model, name the job: scene generation, motion graphics, talking avatar, voice, music/SFX, long-to-short clip, or conversion tracking. The seven jobs, their prices and their failure modes are in [`skills/ai-video-capability-atlas`](../ai-video-capability-atlas/SKILL.md) — including the full Higgsfield stack for anything that must be photographed or replaced.
+
 ## 0. Role routing (who does what)
 
 | Stage | Best model | Why |

@@ -9,10 +9,11 @@ Four complete scans + one reusable method, captured on **2026-10-16**. These doc
 | **heygen-com (GitHub org)** | `skills/heygen-github-forensic-atlas/` | hyperframes (65k★, vendored here), skills repo, heygen-cli, community skills, **TransVLM**, TAVR, LiveAvatar | **TransVLM** (SIGGRAPH Asia 2026) detects *any* shot transition — a free upgrade to the REA pipeline |
 | **remotion-dev (GitHub org)** | `skills/remotion-github-forensic-atlas/` | 120+ repos: core 4.0.536, 12 skills, 5 agent plugins, every template, recorder/canvas-capture, Rust FFmpeg | Five agent-plugin repos prove the engine now assumes **an agent writes the composition**; `html-in-canvas` (★197) makes real-UI capture a first-class input |
 | **The method** | `skills/forensic-scan-protocol/` | The 27 probes, evidence tiers A–E, hidden-surface hunting, ethics line | Vendor demos without cost/timing/eval are **C-tier** and must never be laundered into fact |
+| **AI video capability** (2026-11-28) | `skills/ai-video-capability-atlas/` | The seven jobs a video team buys — scene generation, motion graphics, talking avatars, voice cloning, music/SFX, long-to-short, conversion tracking — plus the **whole Higgsfield stack** | The field split into seven separable jobs priced in incompatible units; no generated model renders legible text, and nothing makes a minute in one pass |
 
 ## Model stack (concurrent snapshot)
 
-See [`2026-model-stack.md`](2026-model-stack.md) for the side-by-side of **Claude Opus 5.5 · GPT-6.1 Sol · Gemini 4 Argon · GPT-6 Astra · GPT-6 Sol · Claude Fable 5.1**.
+See [`2026-model-stack.md`](2026-model-stack.md) for the October side-by-side of **Claude Opus 5.5 · GPT-6.1 Sol · Gemini 4 Argon · GPT-6 Astra · GPT-6 Sol · Claude Fable 5.1**, and [`2026-11-28-november-addendum.md`](2026-11-28-november-addendum.md) for the November wave: **GPT-6.2 Astra and Sol · Claude Fable 5.2 and Mythos 5.2 · Gemini 4 Carbon, Neon and Hydrogen · Gemini Omni 1.2 Flash · Genie 4 · Grok 4.7** and the open-weight set.
 
 ## How the atlases connect to the render engines
 
