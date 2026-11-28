@@ -1,0 +1,14 @@
+{
+  "accuracy": {
+    "value": "6/6",
+    "label": "ON-SCREEN CLAIMS, EACH TRACED TO A README LINE"
+  },
+  "speed": {
+    "value": "7M 36S",
+    "label": "1200 FRAMES RENDERED + ENCODED ON 2 CORES"
+  },
+  "creativity": {
+    "value": "100%",
+    "label": "CODE-DRAWN \u00b7 NO STOCK, NO FOOTAGE, NO AI IMAGES"
+  }
+}
