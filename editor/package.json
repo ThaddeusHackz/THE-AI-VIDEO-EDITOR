@@ -1,0 +1,31 @@
+{
+  "name": "@ai-video-editor/core",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Inbuilt AI video editor: deterministic timeline, MCP + HTTP surfaces, FFmpeg render planner.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "ai-video-editor": "./src/cli.mjs"
+  },
+  "exports": {
+    ".": "./src/schema.mjs",
+    "./operations": "./src/operations.mjs",
+    "./store": "./src/store.mjs",
+    "./plan": "./src/plan.mjs",
+    "./catalog": "./src/catalog.mjs",
+    "./mcp": "./src/mcp.mjs",
+    "./server": "./src/server.mjs"
+  },
+  "scripts": {
+    "build": "node --check src/schema.mjs && node --check src/operations.mjs && node --check src/store.mjs && node --check src/plan.mjs && node --check src/catalog.mjs && node --check src/captions.mjs && node --check src/history.mjs && node --check src/mcp.mjs && node --check src/server.mjs && node --check src/cli.mjs && node --check ui/app.js",
+    "typecheck": "npm run build",
+    "test": "node --test 'test/*.test.mjs'",
+    "start": "node src/cli.mjs serve",
+    "mcp": "node src/mcp.mjs",
+    "doctor": "node src/cli.mjs doctor"
+  },
+  "license": "see repo LICENSE"
+}
