@@ -1,7 +1,7 @@
 # Video Gallery — films rendered with this repo
 
 **Source folder:** [`AI VIDEO EDITOR`](https://drive.google.com/drive/folders/1CJmH3jkLbxReS9AqnrVV50l2JNbQTGJ6) on Google Drive
-**Inventory captured:** 2026-10-16 · **13 videos** · 4K60 · 1080p · 9:16 vertical
+**Inventory captured:** 2026-10-16, extended **2026-12-07** · **17 videos** · 4K60 · 1080p · 9:16 vertical
 Each entry lists the exact published file, its true resolution and duration (read from Drive metadata), and a direct watch link.
 
 > The README shows this same gallery with thumbnails. If a thumbnail does not load, the file's link-sharing was changed — every "▶ Watch" link remains valid for the owner and for anyone the file is shared with.
@@ -62,6 +62,44 @@ A before/after pair worth studying: the 3.4 MB "flat" cut versus the 8.7 MB **ul
 
 ---
 
+## 4b. Editor films — generated from source, in this repository
+
+These four are different in kind from the production renders above: they are
+**not** in the Drive folder because of a delivery pipeline, they are in it because
+they are reproducible. Every frame is a pure function of time in
+[`editor/tools/alive/films.mjs`](../editor/tools/alive/films.mjs), rasterised by
+resvg and encoded by FFmpeg. No browser, no footage, no stock audio.
+
+That means a change to the code produces a new film in one command, which is the
+property a preview asset should have.
+
+| Film | Specs | Size | Watch | Source |
+|---|---|---|---|---|
+| **An agent edits a film** | **1280×720 · 30 fps · 0:24** | 409 KB | [▶ Watch](media/agent-editor-30s.mp4) · [GIF](media/agent-editor-30s-preview.gif) | [`docs/media/agent-editor-30s.mp4`](media/agent-editor-30s.mp4) |
+| **The November 2026 wave** | 1280×720 · 30 fps · 0:20 | 386 KB | [▶ Watch](media/november-wave-20s.mp4) · [GIF](media/november-wave-20s-preview.gif) | [`docs/media/november-wave-20s.mp4`](media/november-wave-20s.mp4) |
+| **The loop** | **720×1280 vertical · 30 fps · 0:18** | 303 KB | [▶ Watch](media/mcp-loop-18s.mp4) · [GIF](media/mcp-loop-18s-preview.gif) | [`docs/media/mcp-loop-18s.mp4`](media/mcp-loop-18s.mp4) |
+| **How you exit is how you enter** | 1280×720 · 30 fps · 0:10 | 177 KB | [▶ Watch](media/motion-doctrine-10s.mp4) · [GIF](media/motion-doctrine-10s-preview.gif) | [`docs/media/motion-doctrine-10s.mp4`](media/motion-doctrine-10s.mp4) |
+
+**Why they are small.** The repository refuses any committed file over 500 KB
+([`scripts/check-large-files.sh`](../scripts/check-large-files.sh)) and does not
+assume Git LFS. Each film therefore declares a delivery size in its `output`
+block — the frame cache stays at render resolution, the committed MP4 does not.
+The vertical film renders at 1080×1920 and delivers at 720×1280.
+
+**Regenerate all four:**
+
+```bash
+export ALIVE_MODULES=/tmp/alive/node_modules ALIVE_FONTS=/tmp/ttf
+node editor/tools/alive/render.mjs all      # frames → score → encode → verify
+node editor/tools/alive/render.mjs preview  # the README GIFs
+node editor/tools/alive/render.mjs sheet agent-editor-30s   # contact sheet for review
+```
+
+Setup, the filter-set constraints of a stripped FFmpeg, and the chunked-render
+recipe are in [`editor/tools/alive/README.md`](../editor/tools/alive/README.md).
+
+---
+
 ## 5. What this gallery demonstrates
 
 | Signal | Evidence in the folder |
@@ -69,7 +107,8 @@ A before/after pair worth studying: the 3.4 MB "flat" cut versus the 8.7 MB **ul
 | **4K60 delivery works** | Three 3840×2160 60 fps masters (DAVID, Dark Pursuit, Tri-AI Convergence) |
 | **Vertical works** | A 1080×1920 explainer short |
 | **One concept, many cuts** | The Shift ×3; Dark Pursuit ×5 at 4K/1080p/720p and 24/30/90 s |
-| **Repeatable, not one-off** | 13 films with consistent naming and spec discipline |
+| **Repeatable, not one-off** | 17 films with consistent naming and spec discipline |
+| **Reproducible from source** | Four editor films regenerate from `films.mjs` with one command — no assets, no browser |
 | **Documented** | A 180-second cinematic blueprint + production package ship alongside the films |
 | **Compression discipline** | The same 1:30 cut exists at 78.7 MB (4K ultra-bitrate) and 9.3 MB (720p) — masters for delivery, light files for review |
 
@@ -99,4 +138,4 @@ e.g. THADDEUS-TECHZ-Jason-Statham-Dark-Pursuit-4K-90s-ULTRA-BITRATE-3D.mp4
 
 ## 7. Playable page
 
-Open [`video-gallery.html`](video-gallery.html) in a browser for the same 13 films as thumbnail cards with in-page playback (Google Drive preview embeds).
+Open [`video-gallery.html`](video-gallery.html) in a browser for the production films as thumbnail cards with in-page playback (Google Drive preview embeds). The four editor films play straight from `docs/media/` and do not need Drive.
