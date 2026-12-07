@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "ai-video-editor": {
+      "command": "node",
+      "args": ["editor/src/mcp.mjs"],
+      "env": {
+        "AI_VIDEO_EDITOR_STATE": "editor/.state"
+      }
+    }
+  }
+}

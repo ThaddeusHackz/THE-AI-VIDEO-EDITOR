@@ -1,0 +1,854 @@
+{
+  "schema": "ai-video-editor/catalog@1",
+  "snapshot": "2026-12-07",
+  "note": "Vendor-published specifications captured at the snapshot date. Prices are per 1M tokens unless marked otherwise. Treat every row as a claim with a tier, not as a guarantee: capacity, price and availability change faster than this file. The editor reads this catalog for routing only; it never calls a model itself.",
+  "evidenceTiers": {
+    "A": "Vendor API documentation or model card, quoted directly",
+    "B": "Vendor announcement post or changelog entry",
+    "C": "Second-party report (press, aggregator) without raw numbers",
+    "D": "Independent benchmark harness or measured cost trace",
+    "E": "Community observation, single-source, unverified"
+  },
+  "slots": {
+    "reasoning": "Long-horizon planning, EDL construction, hard debugging of a filtergraph or composition.",
+    "everyday": "Fast loop work: copy edits, caption fixes, small patches.",
+    "balanced": "Mixed workloads where cost and quality both matter.",
+    "footage_review": "The only slot that must accept video and audio input.",
+    "image": "Still generation and retouching.",
+    "video_generation": "Shot generation, restyle, motion transfer.",
+    "voice": "Character dialogue, narration, voice cloning.",
+    "music": "Score and sound design.",
+    "open_weight": "Self-hosted or auditable weights.",
+    "restricted": "Access limited to approved organisations by the vendor."
+  },
+  "models": [
+    {
+      "id": "gemini-4-carbon",
+      "apiId": "gemini-4-carbon",
+      "name": "Gemini 4 Carbon",
+      "vendor": "Google",
+      "released": "2026-11-10",
+      "slot": [
+        "reasoning",
+        "footage_review"
+      ],
+      "context": 1048576,
+      "maxOutput": 65536,
+      "longDecodeOutput": 1048576,
+      "inputs": [
+        "text",
+        "image",
+        "video",
+        "audio",
+        "pdf"
+      ],
+      "outputs": [
+        "text"
+      ],
+      "effort": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "price": {
+        "input": 2,
+        "output": 10,
+        "cachedInput": 0.1
+      },
+      "freeTier": false,
+      "evidence": "A",
+      "notes": "Reasoning flagship of the Gemini 4 family: complex coding, debugging and research. Introductory pricing runs to 2026-11-30; budget at double from 2026-12-01 per the November addendum."
+    },
+    {
+      "id": "gemini-4-hydrogen",
+      "apiId": "gemini-4-hydrogen",
+      "name": "Gemini 4 Hydrogen",
+      "vendor": "Google",
+      "released": "2026-11-12",
+      "slot": [
+        "everyday"
+      ],
+      "context": 1048576,
+      "maxOutput": 65536,
+      "longDecodeOutput": 1048576,
+      "inputs": [
+        "text",
+        "image",
+        "video",
+        "audio",
+        "pdf"
+      ],
+      "outputs": [
+        "text"
+      ],
+      "effort": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "price": {
+        "input": 1.5,
+        "output": 7.5,
+        "cachedInput": 0.075
+      },
+      "freeTier": true,
+      "evidence": "A",
+      "notes": "Fast everyday use with a free tier. The cheap default for caption passes, metadata and small patches."
+    },
+    {
+      "id": "gemini-4-neon",
+      "apiId": "gemini-4-neon",
+      "name": "Gemini 4 Neon",
+      "vendor": "Google",
+      "released": "2026-11-18",
+      "slot": [
+        "balanced",
+        "footage_review"
+      ],
+      "context": 1048576,
+      "maxOutput": 65536,
+      "longDecodeOutput": 1048576,
+      "inputs": [
+        "text",
+        "image",
+        "video",
+        "audio",
+        "pdf"
+      ],
+      "outputs": [
+        "text"
+      ],
+      "effort": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "price": {
+        "input": 3,
+        "output": 15,
+        "cachedInput": 0.15
+      },
+      "freeTier": false,
+      "evidence": "A",
+      "notes": "Balanced reasoning and enterprise workflows. Google claims 32% less cost per task than Carbon at high effort despite the higher per-token rate; measure on your own traces."
+    },
+    {
+      "id": "gemini-4-argon",
+      "apiId": "gemini-4-argon",
+      "name": "Gemini 4 Argon",
+      "vendor": "Google",
+      "released": "2026-10-13",
+      "slot": [
+        "footage_review"
+      ],
+      "context": 1048576,
+      "maxOutput": 65536,
+      "longDecodeOutput": 1048576,
+      "inputs": [
+        "text",
+        "image",
+        "video",
+        "audio",
+        "pdf"
+      ],
+      "outputs": [
+        "text"
+      ],
+      "effort": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "price": {
+        "input": 2,
+        "output": 10,
+        "cachedInput": 0.1
+      },
+      "freeTier": false,
+      "evidence": "A",
+      "notes": "The reference video-ingest model in this repo. Price doubles from 2026-12-01; re-run footage-review budgets."
+    },
+    {
+      "id": "claude-fable-5-2",
+      "apiId": "claude-fable-5-2",
+      "name": "Claude Fable 5.2",
+      "vendor": "Anthropic",
+      "released": "2026-11",
+      "slot": [
+        "reasoning"
+      ],
+      "context": 1000000,
+      "maxOutput": 128000,
+      "inputs": [
+        "text",
+        "image"
+      ],
+      "outputs": [
+        "text"
+      ],
+      "effort": [
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
+      "price": {
+        "input": 8,
+        "output": 40,
+        "cachedInput": 0.2
+      },
+      "freeTier": false,
+      "evidence": "B",
+      "notes": "Faster output and stronger coding and reasoning than 5.1. Text and image only: route footage to a video-ingest model. Expensive; use it for compositions, not for caption passes."
+    },
+    {
+      "id": "claude-mythos-5-2",
+      "apiId": "claude-mythos-5-2",
+      "name": "Mythos 5.2",
+      "vendor": "Anthropic",
+      "released": "2026-11",
+      "slot": [
+        "restricted"
+      ],
+      "context": null,
+      "inputs": [
+        "text",
+        "image"
+      ],
+      "outputs": [
+        "text"
+      ],
+      "freeTier": false,
+      "restricted": true,
+      "evidence": "C",
+      "notes": "Restricted to approved organisations. Do not plan a public pipeline on it."
+    },
+    {
+      "id": "claude-sonnet-5-5",
+      "apiId": "claude-sonnet-5-5",
+      "name": "Claude Sonnet 5.5",
+      "vendor": "Anthropic",
+      "released": "2026",
+      "slot": [
+        "balanced",
+        "reasoning"
+      ],
+      "context": 1000000,
+      "inputs": [
+        "text",
+        "image"
+      ],
+      "outputs": [
+        "text"
+      ],
+      "evidence": "C",
+      "notes": "Integrated as a Supercomputer reasoning backend alongside Opus 5.5."
+    },
+    {
+      "id": "claude-opus-5-5",
+      "apiId": "claude-opus-5-5",
+      "name": "Claude Opus 5.5",
+      "vendor": "Anthropic",
+      "released": "2026-09-22",
+      "slot": [
+        "reasoning"
+      ],
+      "context": 1000000,
+      "maxOutput": 128000,
+      "inputs": [
+        "text",
+        "image"
+      ],
+      "outputs": [
+        "text"
+      ],
+      "price": {
+        "input": 4,
+        "output": 20,
+        "cachedInput": 0.2
+      },
+      "evidence": "A",
+      "notes": "Default production model for composition code. Cannot take video input."
+    },
+    {
+      "id": "gpt-6-2-astra",
+      "apiId": "gpt-6.2-astra",
+      "name": "GPT-6.2 Astra",
+      "vendor": "OpenAI",
+      "released": "2026-11",
+      "slot": [
+        "reasoning"
+      ],
+      "context": 1050000,
+      "maxOutput": 128000,
+      "inputs": [
+        "text",
+        "image"
+      ],
+      "outputs": [
+        "text"
+      ],
+      "effort": [
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
+      "price": {
+        "input": 10,
+        "output": 50,
+        "cachedInput": 1.0
+      },
+      "evidence": "B",
+      "notes": "Deep reasoning tier. Cache cliff and rate tiering apply above ~272K input tokens."
+    },
+    {
+      "id": "gpt-6-2-sol",
+      "apiId": "gpt-6.2-sol",
+      "name": "GPT-6.2 Sol",
+      "vendor": "OpenAI",
+      "released": "2026-11",
+      "slot": [
+        "everyday"
+      ],
+      "context": 1050000,
+      "maxOutput": 128000,
+      "inputs": [
+        "text",
+        "image"
+      ],
+      "outputs": [
+        "text"
+      ],
+      "price": {
+        "input": 2,
+        "output": 10,
+        "cachedInput": 0.1
+      },
+      "evidence": "B",
+      "notes": "Faster, lower-cost sibling of Astra. The agent loop default when a job does not need Astra."
+    },
+    {
+      "id": "gpt-6-cyber",
+      "apiId": "gpt-6-cyber",
+      "name": "GPT-6 Cyber",
+      "vendor": "OpenAI",
+      "released": "2026-11",
+      "slot": [
+        "restricted"
+      ],
+      "inputs": [
+        "text",
+        "image"
+      ],
+      "outputs": [
+        "text"
+      ],
+      "restricted": true,
+      "evidence": "C",
+      "notes": "Restricted security model. Not usable for creative pipelines."
+    },
+    {
+      "id": "gpt-image-2-6",
+      "apiId": "gpt-image-2.6",
+      "name": "GPT Image 2.6",
+      "vendor": "OpenAI",
+      "released": "2026-11",
+      "slot": [
+        "image"
+      ],
+      "inputs": [
+        "text",
+        "image"
+      ],
+      "outputs": [
+        "image"
+      ],
+      "evidence": "C",
+      "notes": "High-detail generation and photo editing for photorealism, typography and commercial assets."
+    },
+    {
+      "id": "qwen4-max",
+      "apiId": "qwen4-max",
+      "name": "Qwen4-Max",
+      "vendor": "Alibaba",
+      "released": "2026-11",
+      "slot": [
+        "balanced"
+      ],
+      "context": 1000000,
+      "inputs": [
+        "text",
+        "image"
+      ],
+      "outputs": [
+        "text"
+      ],
+      "evidence": "C",
+      "notes": "1M-token context. Useful as a cheap long-context reader for scripts and transcripts."
+    },
+    {
+      "id": "mai-code-2",
+      "apiId": "mai-code-2",
+      "name": "MAI Code 2",
+      "vendor": "Microsoft",
+      "released": "2026-11",
+      "slot": [
+        "everyday"
+      ],
+      "inputs": [
+        "text"
+      ],
+      "outputs": [
+        "text"
+      ],
+      "evidence": "C",
+      "notes": "Code-focused; fine for composition patches, not for creative direction."
+    },
+    {
+      "id": "muse-wonder",
+      "apiId": "muse-wonder",
+      "name": "Muse Wonder",
+      "vendor": "Meta",
+      "released": "2026-11",
+      "slot": [
+        "image",
+        "video_generation"
+      ],
+      "inputs": [
+        "text",
+        "image"
+      ],
+      "outputs": [
+        "image",
+        "video"
+      ],
+      "evidence": "C",
+      "notes": "Creative media generation. Text legibility inside generated frames is still unreliable."
+    },
+    {
+      "id": "grok-4-7",
+      "apiId": "grok-4.7",
+      "name": "Grok 4.7",
+      "vendor": "xAI",
+      "released": "2026-11",
+      "slot": [
+        "everyday"
+      ],
+      "inputs": [
+        "text",
+        "image"
+      ],
+      "outputs": [
+        "text"
+      ],
+      "evidence": "C",
+      "notes": "General reasoning. Not part of any existing render path in this repo."
+    },
+    {
+      "id": "kimi-k3-1-pro",
+      "apiId": "kimi-k3.1-pro",
+      "name": "Kimi K3.1 Pro",
+      "vendor": "Moonshot AI",
+      "released": "2026-11",
+      "slot": [
+        "balanced",
+        "open_weight"
+      ],
+      "inputs": [
+        "text",
+        "image"
+      ],
+      "outputs": [
+        "text"
+      ],
+      "openWeights": true,
+      "evidence": "C",
+      "notes": "Open-weight release. The auditable option when a pipeline must be reproducible offline."
+    },
+    {
+      "id": "glm-5-4",
+      "apiId": "glm-5.4",
+      "name": "GLM-5.4",
+      "vendor": "Zhipu AI",
+      "released": "2026",
+      "slot": [
+        "balanced"
+      ],
+      "inputs": [
+        "text",
+        "image"
+      ],
+      "outputs": [
+        "text"
+      ],
+      "evidence": "C",
+      "notes": "Text and reasoning backend listed in the Supercomputer workspace."
+    },
+    {
+      "id": "gemini-omni-1-2-flash",
+      "apiId": "gemini-omni-1.2-flash",
+      "name": "Gemini Omni 1.2 Flash",
+      "vendor": "Google",
+      "released": "2026-11-05",
+      "slot": [
+        "video_generation"
+      ],
+      "inputs": [
+        "text",
+        "image",
+        "video",
+        "audio"
+      ],
+      "outputs": [
+        "video"
+      ],
+      "evidence": "A",
+      "notes": "Editing-oriented video model: up to 10 reference images per prompt, short motion references."
+    },
+    {
+      "id": "seedance-2-5",
+      "apiId": "seedance-2.5",
+      "name": "Seedance 2.5",
+      "vendor": "ByteDance",
+      "released": "2026-12",
+      "slot": [
+        "video_generation"
+      ],
+      "inputs": [
+        "text",
+        "image",
+        "video"
+      ],
+      "outputs": [
+        "video"
+      ],
+      "evidence": "C",
+      "notes": "Up to 30-second continuous shots, 4K, region-level editing, native synchronised audio."
+    },
+    {
+      "id": "kling-4-0",
+      "apiId": "kling-4.0",
+      "name": "Kling 4.0",
+      "vendor": "Kuaishou",
+      "released": "2026-12",
+      "slot": [
+        "video_generation"
+      ],
+      "inputs": [
+        "text",
+        "image",
+        "video"
+      ],
+      "outputs": [
+        "video"
+      ],
+      "evidence": "C",
+      "notes": "30-second shots, 4K, region-level editing, native synchronised audio. Motion transfer is its strength."
+    },
+    {
+      "id": "flux-3-1",
+      "apiId": "flux-3.1",
+      "name": "FLUX 3.1 Image",
+      "vendor": "Black Forest Labs",
+      "released": "2026-12",
+      "slot": [
+        "image"
+      ],
+      "inputs": [
+        "text",
+        "image"
+      ],
+      "outputs": [
+        "image"
+      ],
+      "evidence": "C",
+      "notes": "1K-4K in seconds. Targeted area tools: mask area, change area, move object. Multi-reference consistency."
+    },
+    {
+      "id": "seedream-5-5",
+      "apiId": "seedream-5.5",
+      "name": "Seedream 5.5",
+      "vendor": "ByteDance",
+      "released": "2026-12",
+      "slot": [
+        "image"
+      ],
+      "inputs": [
+        "text",
+        "image"
+      ],
+      "outputs": [
+        "image"
+      ],
+      "evidence": "C",
+      "notes": "Photoreal and typography-heavy stills for commercial assets."
+    },
+    {
+      "id": "eleven-v4",
+      "apiId": "eleven-v4",
+      "name": "Eleven v4",
+      "vendor": "ElevenLabs",
+      "released": "2026",
+      "slot": [
+        "voice"
+      ],
+      "inputs": [
+        "text",
+        "audio"
+      ],
+      "outputs": [
+        "audio"
+      ],
+      "evidence": "C",
+      "notes": "Integrated voice and audio generation for character dialogue and narration."
+    },
+    {
+      "id": "clipstral",
+      "apiId": "clipstral",
+      "name": "Mistral Multimodal Embed (Clipstral)",
+      "vendor": "Mistral",
+      "released": "2026-11",
+      "slot": [
+        "open_weight"
+      ],
+      "inputs": [
+        "text",
+        "image"
+      ],
+      "outputs": [
+        "embedding"
+      ],
+      "openWeights": true,
+      "evidence": "C",
+      "notes": "Embeddings, not generation. Useful for shot and asset retrieval over a library."
+    },
+    {
+      "id": "nemotron-3-5-rerank-1b",
+      "apiId": "nemotron-3.5-rerank-1b",
+      "name": "Nemotron 3.5 Rerank 1B",
+      "vendor": "NVIDIA",
+      "released": "2026-11",
+      "slot": [
+        "open_weight"
+      ],
+      "inputs": [
+        "text"
+      ],
+      "outputs": [
+        "ranking"
+      ],
+      "openWeights": true,
+      "evidence": "C",
+      "notes": "Reranker for asset and shot search. 1B parameters, runs on a laptop."
+    }
+  ],
+  "motionRecipes": [
+    {
+      "id": "kinetic-type",
+      "name": "Kinetic type",
+      "engine": "hyperframes",
+      "doctrine": "motion-doctrine",
+      "summary": "Word-level velocity with mirrored eases; exit sets entry direction."
+    },
+    {
+      "id": "waterfall-entry",
+      "name": "Waterfall entry",
+      "engine": "hyperframes",
+      "doctrine": "cut-the-curve",
+      "summary": "Two-phase cascade: staggered entry, then a settling nudge."
+    },
+    {
+      "id": "cut-the-curve",
+      "name": "Cut the curve",
+      "engine": "hyperframes",
+      "doctrine": "cut-the-curve",
+      "summary": "Seam cut mid-motion with matched speed across the boundary."
+    },
+    {
+      "id": "oversized-cursor",
+      "name": "Oversized cursor",
+      "engine": "hyperframes",
+      "doctrine": "oversized-cursor",
+      "summary": "7cqw protagonist cursor with physical off-screen entry and same-frame click ignition."
+    },
+    {
+      "id": "zoom-through",
+      "name": "Zoom through",
+      "engine": "hyperframes",
+      "doctrine": "seam-craft",
+      "summary": "Z-cut that pushes into the next scene; keeps the sign of d(scale)/dt."
+    },
+    {
+      "id": "whip-pan",
+      "name": "Whip pan",
+      "engine": "remotion",
+      "doctrine": "higgsfield-camera-dop",
+      "summary": "Directional blur wipe between shots; keeps a single dominant current."
+    },
+    {
+      "id": "dolly-zoom",
+      "name": "Dolly zoom (Vertigo)",
+      "engine": "remotion",
+      "doctrine": "higgsfield-camera-dop",
+      "summary": "Focal length and camera distance move in opposition to hold subject scale."
+    },
+    {
+      "id": "orbit-360",
+      "name": "Orbit 360",
+      "engine": "remotion",
+      "doctrine": "higgsfield-camera-dop",
+      "summary": "Constant-radius orbit around a subject with a locked horizon."
+    },
+    {
+      "id": "bullet-time",
+      "name": "Bullet time",
+      "engine": "remotion",
+      "doctrine": "higgsfield-camera-dop",
+      "summary": "Near-frozen time with a moving camera; speed ramps down to 0.05x and back."
+    },
+    {
+      "id": "crash-zoom",
+      "name": "Crash zoom",
+      "engine": "remotion",
+      "doctrine": "higgsfield-camera-dop",
+      "summary": "Fast push to a detail with a hard stop; no motion blur."
+    },
+    {
+      "id": "bullet-time-shatter",
+      "name": "Bullet-time shatter",
+      "engine": "remotion",
+      "doctrine": "cinematic-3d-vfx-cgi",
+      "summary": "Deterministic debris burst with seeded physics and a matchmove HUD."
+    },
+    {
+      "id": "godrays",
+      "name": "Volumetric godrays",
+      "engine": "remotion",
+      "doctrine": "cinematic-3d-vfx-cgi",
+      "summary": "Screen-space light shafts with an anamorphic flare."
+    },
+    {
+      "id": "lower-third",
+      "name": "Lower third",
+      "engine": "remotion",
+      "doctrine": "nle-video-editor-pro",
+      "summary": "Name/title card that enters on a spoken word and exits before the next topic."
+    },
+    {
+      "id": "caption-rail",
+      "name": "Caption rail",
+      "engine": "remotion",
+      "doctrine": "captions-overlay",
+      "summary": "True-centred bottom rail; peak words escalate to an embed."
+    },
+    {
+      "id": "storyboard-keyframes",
+      "name": "Storyboard keyframes",
+      "engine": "hyperframes",
+      "doctrine": "cinema-studio-4-presets",
+      "summary": "Generate beat-sheet keyframes before motion; each frame is a camera decision."
+    },
+    {
+      "id": "comic-panel",
+      "name": "Comic panel sequence",
+      "engine": "remotion",
+      "doctrine": "mangaka-panels",
+      "summary": "Multi-panel page with lettering, gutters and locked character references."
+    },
+    {
+      "id": "floorplan-walkthrough",
+      "name": "3D floor-plan walkthrough",
+      "engine": "remotion",
+      "doctrine": "cinematic-3d-vfx-cgi",
+      "summary": "Room-by-room camera path through a plan with a narrated tour."
+    },
+    {
+      "id": "product-ad-variants",
+      "name": "Product ad variants",
+      "engine": "remotion",
+      "doctrine": "nle-video-editor-pro",
+      "summary": "One product URL to UGC-style reviews and up to 20 ad variants."
+    }
+  ],
+  "studios": [
+    {
+      "id": "supercomputer",
+      "name": "Supercomputer",
+      "summary": "Agentic workspace orchestrating character creation, scriptwriting and video generation through one conversational interface.",
+      "backends": [
+        "glm-5-4",
+        "claude-sonnet-5-5",
+        "claude-opus-5-5",
+        "gpt-6-2-astra",
+        "gemini-4-neon"
+      ],
+      "stage": "orchestration"
+    },
+    {
+      "id": "cinema-studio-4",
+      "name": "Cinema Studio 4.0",
+      "summary": "Filmmaking environment with tighter camera controls, storyboard Keyframes and contest workspaces for long-form or continuous-shot storytelling.",
+      "stage": "previz"
+    },
+    {
+      "id": "mangaka",
+      "name": "Mangaka",
+      "summary": "Comic creator: multi-chapter comics, scripts, and character/location consistency across panels via reference images and templates.",
+      "stage": "comics"
+    },
+    {
+      "id": "short-drama",
+      "name": "Short Drama Studio",
+      "summary": "Serialised microdrama pipeline: recurring cast, episode cliffhangers, vertical delivery.",
+      "stage": "series"
+    },
+    {
+      "id": "marketing-studio",
+      "name": "Marketing Studio",
+      "summary": "A single product URL becomes UGC-style reviews and up to 20 ad variants.",
+      "stage": "performance"
+    },
+    {
+      "id": "ai-influencer-2",
+      "name": "AI Influencer 2.0",
+      "summary": "Menu-driven character builder: age, build, ethnicity, hair, or upload a real photo, for consistent virtual personas.",
+      "stage": "character"
+    },
+    {
+      "id": "floorplan-walkthrough",
+      "name": "3D Floor Plan Walkthrough",
+      "summary": "Recognises floor plans, builds a 3D layout room by room and generates narrated video tours.",
+      "stage": "property"
+    }
+  ],
+  "tools": [
+    {
+      "id": "ai-motion-designer",
+      "name": "AI Motion Designer",
+      "summary": "Connects to Adobe After Effects to translate prompts into native layers and keyframes."
+    },
+    {
+      "id": "premiere-plugin",
+      "name": "Premiere Pro plugin",
+      "summary": "Round-trips an edit between this editor's project JSON and a Premiere sequence."
+    },
+    {
+      "id": "higgsfield-api",
+      "name": "Higgsfield API + SDKs",
+      "summary": "Pay-per-generation access to 50+ models with Python and TypeScript SDKs."
+    },
+    {
+      "id": "higgsfield-mcp",
+      "name": "Model Context Protocol surface",
+      "summary": "Trigger generation tools inside MCP-capable chat clients."
+    },
+    {
+      "id": "background-remover",
+      "name": "Standalone video background remover",
+      "summary": "Single-pass subject tracking; exports clean cutouts on black or alpha."
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Thin shim so the inbuilt editor is reachable from PATH like the other repo
+# entry points. Real implementation: editor/src/cli.mjs
+set -euo pipefail
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+exec node "${REPO_ROOT}/editor/src/cli.mjs" "$@"

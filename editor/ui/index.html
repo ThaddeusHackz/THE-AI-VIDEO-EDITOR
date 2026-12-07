@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Video Editor — timeline</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <div class="brand">
+        <span class="dot" aria-hidden="true"></span>
+        <strong>AI Video Editor</strong>
+        <span class="tag" id="schema">project@1</span>
+      </div>
+      <div class="controls">
+        <label class="field">
+          <span>session</span>
+          <select id="session-picker" aria-label="Session"></select>
+        </label>
+        <span class="pill" id="revision">r0</span>
+        <span class="pill" id="format">—</span>
+        <span class="pill mono" id="hash" title="content hash">—</span>
+        <span class="pill live" id="live">live</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="timeline-shell" aria-label="Timeline">
+        <div class="transport">
+          <button id="play" type="button" class="btn">Play</button>
+          <output id="clock" class="clock">00:00.00</output>
+          <div class="scrub-wrap">
+            <input id="scrub" type="range" min="0" max="1" step="0.01" value="0" aria-label="Playhead" />
+          </div>
+          <span class="mono small" id="duration">0.00s</span>
+        </div>
+        <div class="timeline" id="timeline">
+          <div class="ruler" id="ruler"></div>
+          <div class="lanes" id="lanes"></div>
+          <div class="playhead" id="playhead"></div>
+        </div>
+        <p class="hint">
+          Click a clip to inspect it. <kbd>space</kbd> play/pause · <kbd>←</kbd>/<kbd>→</kbd> step · <kbd>shift</kbd>+<kbd>→</kbd> one second.
+          Everything you see is the same JSON an agent reads over MCP.
+        </p>
+      </section>
+
+      <aside class="inspector" aria-label="Inspector">
+        <nav class="tabs" role="tablist">
+          <button class="tab active" data-tab="clip" type="button" role="tab">Clip</button>
+          <button class="tab" data-tab="project" type="button" role="tab">Project</button>
+          <button class="tab" data-tab="plan" type="button" role="tab">Render plan</button>
+          <button class="tab" data-tab="catalog" type="button" role="tab">Catalog</button>
+        </nav>
+        <div class="panel active" id="panel-clip">
+          <p class="empty">Select a clip on the timeline.</p>
+        </div>
+        <div class="panel" id="panel-project">
+          <p class="empty">Loading…</p>
+        </div>
+        <div class="panel" id="panel-plan">
+          <button id="load-plan" class="btn" type="button">Build plan</button>
+          <pre id="plan-out" class="code">Not built yet.</pre>
+        </div>
+        <div class="panel" id="panel-catalog">
+          <p class="empty">Loading…</p>
+        </div>
+      </aside>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
