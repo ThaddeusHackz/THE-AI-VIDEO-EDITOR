@@ -187,3 +187,83 @@ of failing at the encoder.
 - `editor/examples/README.md` — the verified conversation
 - `docs/forensics/2026-11-28-november-addendum.md` — the existing November scan
   this catalog is consistent with (pricing and evidence rules)
+
+---
+
+## 10. Addendum, 2026-12-07 — the first real renders, and `alive`
+
+§8 above recorded an honest limitation: *"No claim of a rendered film."* That is
+now out of date, and this section supersedes it rather than rewriting it.
+
+### 10.1 Rendering was executed
+
+Four films now ship in the repository and were produced end to end in this
+environment: [§0 of the README](../README.md#0--the-editor-in-four-films). The
+encode path the planner describes is the path that built them — PNG sequence in,
+H.264 out, `-crf`, `-pix_fmt yuv420p`, `+faststart`.
+
+### 10.2 What was actually blocked, and the workaround
+
+The limitation was real: **GitHub release assets are unreachable from this
+sandbox**, so `ffmpeg-static` and every distribution tarball fail. What works is
+the encoder bundled inside `@remotion/compositor-linux-x64-gnu` on npm — a
+complete FFmpeg 7.1, but built with **most filters disabled**. Verified absent:
+`testsrc`/`color` synthetic sources, `overlay`, `fade`, `eq`, `zoompan`, `select`,
+`setpts`. Verified present: `scale`, `palettegen`, `paletteuse`, `concat`, and the
+`libx264`/`aac` encoders.
+
+That shape rules out the usual "make a frame with lavfi" recipe. The answer is to
+treat the frame as data: generate each image as SVG, rasterise with resvg, and let
+FFmpeg only encode. Which is what `alive` is.
+
+### 10.3 `alive` — a browserless film renderer
+
+`editor/tools/alive/` renders motion graphics with Node and FFmpeg and nothing
+else. It is the third engine in the repo, and the only one that works with no
+browser installed.
+
+| Module | Role |
+|---|---|
+| `svg.mjs` | Scene kit: easing, colour, **measured** type, SVG primitives, vector glyphs |
+| `films.mjs` | Four films, each a pure function of time |
+| `render.mjs` | `frames` · `encode` · `poster` · `preview` · `sheet` · `verify` · `list` |
+| `test/alive.test.mjs` | 27 tests over determinism, type metrics, frame contracts |
+
+It has **no dependencies**, adds nothing to `editor/package.json`, and ships no
+binaries. resvg and the converted fonts are resolved from outside the repo via
+`ALIVE_MODULES` and `ALIVE_FONTS`.
+
+### 10.4 Four defects worth recording
+
+Each of these was found by looking at a rendered frame, not by reading code, and
+each is now covered by a test or a comment in the source:
+
+1. **Wrong typeface, silently.** `sg-400.woff2` declares the family *Space Grotesk
+   Light*. Asking resvg for *Space Grotesk* does not fail — it falls back to Inter.
+   Every headline was in the wrong font and the source looked correct.
+2. **Tofu glyphs.** No house face carries `→`, `↓`, `✓` or `≈`. Typesetting them
+   draws a box. They are vector paths now, and a test scans every film for them.
+3. **Chrome gated by act opacity.** The frame furniture was multiplied by each
+   act's fade, so every act handoff flashed a bare stage. Chrome is now its own
+   permanent layer.
+4. **Text past the panel edge.** A caption rail overflowed by 34 px because the
+   type was measured with an estimate. The metrics now come from the font binaries
+   (fontTools, `hmtx`/`unitsPerEm`), and `fit()` refuses to return an overflowing
+   size.
+
+### 10.5 Delivery discipline
+
+`scripts/check-large-files.sh` refuses committed files over 500 KB and Git LFS is
+not assumed, so each film declares an `output` size smaller than its render size:
+the vertical film renders at 1080×1920 and delivers at 720×1280. All four MP4s
+are 177–409 KB, and `render.mjs verify` fails the build if one grows past the
+guard. The README previews are GIFs at 34–122 KB, because GitHub strips `<video>`
+from Markdown and a GIF is the only thing that moves there.
+
+### 10.6 Related files
+
+- `editor/tools/alive/README.md` — setup, chunked rendering, adding a film
+- `editor/tools/alive/{svg,films,render}.mjs` — the implementation
+- `editor/test/alive.test.mjs` — 27 tests
+- `docs/media/` — the four MP4s, four GIFs, four posters
+- `docs/VIDEO-GALLERY.md` §4b — the same films in the gallery, with specs

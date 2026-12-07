@@ -1,15 +1,144 @@
 # AI-VIDEO-EDITOR — UltraHigh 3D Motion Graphics, VFX/CGI, NLE & Programmatic Video Monorepo
 
 [![Engines](https://img.shields.io/badge/engines-Remotion%20%C2%B7%20HyperFrames%20%C2%B7%20REA-5eead4?style=flat-square)](#3-dual-engine-rendering-workflows)
-[![Skills](https://img.shields.io/badge/agent%20skills-62-a78bfa?style=flat-square)](skills)
+[![Skills](https://img.shields.io/badge/agent%20skills-73-a78bfa?style=flat-square)](skills)
+[![Editor](https://img.shields.io/badge/editor-26%20MCP%20tools%20%C2%B7%20114%20tests-5eead4?style=flat-square)](editor)
 [![Registry](https://img.shields.io/badge/registry-210%20blocks%20%2B%20237%20components-fbbf24?style=flat-square)](registry)
-[![Render gallery](https://img.shields.io/badge/render%20gallery-13%20films-f472b6?style=flat-square)](docs/VIDEO-GALLERY.md)
+[![Render gallery](https://img.shields.io/badge/render%20gallery-17%20films-f472b6?style=flat-square)](docs/VIDEO-GALLERY.md)
 [![Forensics](https://img.shields.io/badge/forensics-4%20atlases%20%2B%20method-38bdf8?style=flat-square)](docs/forensics/README.md)
-[![Built for](https://img.shields.io/badge/built%20for-Claude%20Opus%205.5%20%C2%B7%20GPT--6.1%20Sol%20%C2%B7%20Gemini%204%20Argon-0f172a?style=flat-square)](docs/forensics/2026-model-stack.md)
+[![Built for](https://img.shields.io/badge/built%20for-Claude%20Fable%205.2%20%C2%B7%20GPT--6.2%20Sol%20%C2%B7%20Gemini%204%20Carbon-0f172a?style=flat-square)](docs/forensics/2026-model-stack.md)
 [![License](https://img.shields.io/badge/license-see%20LICENSE-64748b?style=flat-square)](LICENSE)
 
-> **Built for Claude Opus 5.5, GPT-6.1 Sol, Claude Code, Codex, OpenCode & Human Video Engineers**
+> **Built for Claude Fable 5.2, GPT-6.2 Sol, Claude Code, Codex, OpenCode & Human Video Engineers**
 > Unified deterministic video engineering workspace combining **Google Drive `AI VIDEO EDITOR`**, **`heygen-com/hyperframes`** (all 15 packages + 210 blocks + 237 components), **`remotion`** (React/TypeScript 3D/VFX/DoP/NLE engine + 12 official skills), **`morluto/rea`** (reverse-engineering & visual replication studio), and **Higgsfield DoP / Cinema Studio** camera & VFX choreography.
+
+---
+
+## 0. 🎬 The editor, in four films
+
+Four films ship in this repository — every frame generated from source, no
+browser and no stock footage. They are the fastest way to understand what the
+editor is. Read the code that made them: [`editor/tools/alive/`](editor/tools/alive/README.md).
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+**An agent edits a film** · 24 s · 1280×720
+
+<a href="docs/media/agent-editor-30s.mp4"><img src="docs/media/agent-editor-30s-preview.gif" alt="An agent edits a film — timeline, craft, render plan, receipt" width="470"></a>
+
+A request becomes a **document**, not a shell script: tracks build clip by clip,
+motion recipes resolve to the engine that owns them, the render plan returns as a
+dry run, and every edit leaves a `sha256` receipt.
+
+</td>
+<td width="50%" valign="top">
+
+**The November 2026 wave** · 20 s · 1280×720
+
+<a href="docs/media/november-wave-20s.mp4"><img src="docs/media/november-wave-20s-preview.gif" alt="The model catalog — nine models, priced and tiered A to E" width="470"></a>
+
+Nine models, priced and **tiered A–E** by source quality, on one axis. The catalog
+does not recite specs; it routes a slot to a model and returns the reason.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+**The loop** · 18 s · **720×1280 vertical**
+
+<a href="docs/media/mcp-loop-18s.mp4"><img src="docs/media/mcp-loop-18s-preview.gif" alt="An MCP session applying 26 tools, one operation at a time" width="250"></a>
+
+An MCP session over stdio: nine operations applied in order, a revision per
+operation, and an `inspect` that returns the hash.
+
+</td>
+<td width="50%" valign="top">
+
+**How you exit is how you enter** · 10 s · 1280×720
+
+<a href="docs/media/motion-doctrine-10s.mp4"><img src="docs/media/motion-doctrine-10s-preview.gif" alt="The motion doctrine: axis, direction, speed, phase" width="470"></a>
+
+The motion doctrine, **demonstrated on the frame that states it** — a seam opens
+on one vector and closes on the same one.
+
+</td>
+</tr>
+</table>
+
+| Film | Spec | Size | Files |
+|---|---|---|---|
+| **An agent edits a film** | 1280×720 · 30 fps · 24 s | 409 KB | [`mp4`](docs/media/agent-editor-30s.mp4) · [`gif`](docs/media/agent-editor-30s-preview.gif) · [`poster`](docs/media/agent-editor-30s-poster.png) |
+| **The November 2026 wave** | 1280×720 · 30 fps · 20 s | 386 KB | [`mp4`](docs/media/november-wave-20s.mp4) · [`gif`](docs/media/november-wave-20s-preview.gif) · [`poster`](docs/media/november-wave-20s-poster.png) |
+| **The loop** | 720×1280 · 30 fps · 18 s | 303 KB | [`mp4`](docs/media/mcp-loop-18s.mp4) · [`gif`](docs/media/mcp-loop-18s-preview.gif) · [`poster`](docs/media/mcp-loop-18s-poster.png) |
+| **How you exit is how you enter** | 1280×720 · 30 fps · 10 s | 177 KB | [`mp4`](docs/media/motion-doctrine-10s.mp4) · [`gif`](docs/media/motion-doctrine-10s-preview.gif) · [`poster`](docs/media/motion-doctrine-10s-poster.png) |
+
+Every film is also in the Google Drive folder [`AI VIDEO EDITOR`](https://drive.google.com/drive/folders/1CJmH3jkLbxReS9AqnrVV50l2JNbQTGJ6),
+alongside the 13 production renders below. Regenerate all four from source with
+`node editor/tools/alive/render.mjs all` — Node and FFmpeg, nothing else.
+
+---
+
+## 0.1 🧩 The inbuilt editor — a timeline an agent can hold
+
+Most "AI video" tools hand you a chat box and hope. This one hands the agent a
+**document**: a schema-versioned project, 20 deterministic operations over it, and
+a receipt for every change. The agent does not get to edit pixels; it edits a
+timeline that a human can still open and understand.
+
+```bash
+node editor/src/cli.mjs serve          # timeline UI on http://localhost:4317
+node editor/src/mcp.mjs                # the same document over MCP (stdio)
+node editor/src/cli.mjs doctor         # environment + catalog health
+```
+
+| Surface | Entry point | Use it for |
+|---|---|---|
+| **MCP / stdio** | `editor/src/mcp.mjs` · 26 tools | Claude Code, Codex, Cursor, any MCP client |
+| **HTTP + SSE** | `editor/src/server.mjs` | scripts, CI, a browser UI |
+| **CLI** | `ai-video-editor` (`editor/src/cli.mjs`) | humans in a terminal |
+| **Timeline UI** | `localhost:4317` | watching the document change live |
+
+**What makes it trustworthy, in six facts:**
+
+1. **Deterministic hash.** `hashProject()` walks canonical JSON and returns a
+   `sha256`, so two agents editing the same project can prove they agree.
+2. **Optimistic concurrency.** Every mutation takes the expected revision; a stale
+   one is rejected with `409`, never silently merged.
+3. **Undo that refuses to guess.** History is an append-only log; undo replays it
+   backwards instead of trying to invert an operation it did not record.
+4. **Caller-supplied ids.** `add_clip`, `add_motion`, `add_caption`, `add_marker`
+   and `split_clip(rightId)` take the ids they create, so an agent can plan a
+   document before it exists.
+5. **An explicit render gate.** `get_render_plan` is a dry run. Encoding requires
+   `AI_VIDEO_EDITOR_ALLOW_RENDER=1` — nothing renders as a side effect of a query.
+6. **A measured catalog.** `editor/catalog/models.json` carries evidence tiers
+   **A–E** and a `routeModel()` that returns a pick *and a reason*.
+
+Full reference: [`editor/README.md`](editor/README.md) · model catalog:
+[`editor/catalog/models.json`](editor/catalog/models.json) · what changed:
+[`docs/EDITOR-ADDITIONS.md`](docs/EDITOR-ADDITIONS.md).
+
+### 11 new skills (73 in total)
+
+| Skill | What it encodes |
+|---|---|
+| `ai-video-editor` | Drive the inbuilt editor over MCP, HTTP or CLI |
+| `motion-doctrine` | 19 recipes + 7 studio presets, axis/direction/speed/phase |
+| `kinetic-typography` | Type as the subject: layout, mass, and readable motion |
+| `colour-and-luminance` | Grade discipline, scopes, and the −16 LUFS / 0.10 safe-area pair |
+| `sound-and-score` | Bed, transients and ducking without a sample library |
+| `nle-workflow` | Assemble, review, revise — the edit as a versioned artefact |
+| `agent-orchestration` | Multi-agent handoff with a critic separated from the writer |
+| `render-farm` | Chunked, resumable, deterministic batch rendering |
+| `model-routing` | Which 2026 model for which slot, with evidence tiers |
+| `vertical-first` | 9:16 as the primary frame, not a crop |
+| `deliverables` | Codecs, faststart, masters vs review copies |
+
+Mirrored to `.claude/skills/` and `.agents/skills/` by symlink, verified in CI by
+`scripts/check-skill-mirror.mjs`.
 
 ---
 
@@ -61,6 +190,13 @@ AI-VIDEO-EDITOR/
 ├── rea/                              # Complete morluto/rea reverse-engineering & visual replication studio
 ├── examples/
 │   └── ultrahigh-3d-vfx-showreel/    # Lint-clean, Seam-Stamped HyperFrames 3D + DoP reference project
+├── editor/                           # Inbuilt agent-connectable editor (zero runtime dependencies)
+│   ├── src/                          # schema · operations · store · plan · history · catalog · mcp · server · cli · captions
+│   ├── ui/                           # Timeline UI served on localhost:4317
+│   ├── catalog/models.json           # 2026 model catalog with evidence tiers A–E + routeModel()
+│   ├── test/                         # 141 tests (node --test)
+│   ├── media/                        # Render frame cache (gitignored — models, not deliverables)
+│   └── tools/alive/                  # Browserless film renderer: svg kit → resvg → mp4
 ├── scripts/                          # seam-gate.mjs, seam-stamp.mjs, lint-registry-items.mjs, gate-probes
 ├── docs/
 │   ├── VIDEO-GALLERY.md              # Render gallery: 13 shipped films with specs + watch links
@@ -153,7 +289,7 @@ See [`skills/rea-video-reverse-engineer/SKILL.md`](skills/rea-video-reverse-engi
 
 ---
 
-## 4. Complete 62-Skill Catalog (`skills/`, `.agents/skills/`, `.claude/skills/`)
+## 4. Complete 73-Skill Catalog (`skills/`, `.agents/skills/`, `.claude/skills/`)
 
 ### Tier 1 — UltraHigh Master Skills (Claude Opus 5.5 / GPT-6.1 Sol / Higgsfield DoP)
 | Skill | Purpose |
@@ -263,10 +399,14 @@ For Claude Desktop or Cursor IDE:
 
 ---
 
-## 6. 🎬 Render Gallery — 13 films produced with this repository
+## 6. 🎬 Render Gallery — 17 films produced with this repository
 
 > **Source folder:** Google Drive [`AI VIDEO EDITOR`](https://drive.google.com/drive/folders/1CJmH3jkLbxReS9AqnrVV50l2JNbQTGJ6) · **Spec sheet:** [`docs/VIDEO-GALLERY.md`](docs/VIDEO-GALLERY.md) · **Playable page:** [`docs/video-gallery.html`](docs/video-gallery.html)
 > Click any thumbnail to watch the film. Resolutions, durations and sizes below are read from the files themselves.
+
+The four films in [§0](#0--the-editor-in-four-films) live in this repository and are
+generated from source. The 13 below are production renders delivered through the
+Drive folder — masters and review copies of the same cuts.
 
 ### 6.1 DAVID — *The Chronicles of Valor* (180-second flagship)
 

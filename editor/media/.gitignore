@@ -1,0 +1,10 @@
+# Render scratch space — not tracked.
+#
+# This directory holds the frame cache, contact sheets and preview sources that
+# `editor/tools/alive/render.mjs` produces. They are models, not deliverables:
+# a 24 s 1280x720 film is ~37 MB of PNGs that a single command reproduces.
+#
+# What ships instead lives in docs/media/ — the MP4s, the README GIFs and the
+# posters, all under the repo's 500 KB-per-file guard.
+*
+!.gitignore
